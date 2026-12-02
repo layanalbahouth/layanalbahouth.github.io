@@ -200,29 +200,7 @@ systems ⇄ networks
 <div class="tickets">
 
 <article class="ticket">
-<div class="stub"><b>01</b><span>VPN</span></div>
-<div class="tbody">
-<div class="meta"><span class="cat">Network · FortiClient</span><span class="stamp">Resolved</span></div>
-<h3>FortiClient VPN stops at a percentage: what it tells you</h3>
-<p class="sum">Where the progress bar stops tells you which stage failed, and which team should take the ticket.</p>
-<details>
-<summary>Open ticket</summary>
-<p>FortiClient’s SSL VPN shows a progress percentage while it connects, and where it stops narrows down the cause. These are the stages I use.</p>
-<ul>
-<li><strong>Stops around 10%.</strong> The client can’t reach the VPN server. Check the internet connection first, then the gateway address and port set in FortiClient.</li>
-<li><strong>Stops at 42 or 43%.</strong> An authentication problem. Re-enter the username and password with the exact case they were created in, and check that the user is in the right group.</li>
-<li><strong>Stops at 45%.</strong> Also authentication: wrong credentials, or the FortiGate didn’t get an answer from the remote authentication server.</li>
-<li><strong>Stops at 48%.</strong> A two-factor authentication problem.</li>
-<li><strong>Stops at 98%.</strong> Login worked but the tunnel couldn’t be built. The usual suspects are the network (IPv6 to IPv4, high latency, blocked or inspected traffic) or a corrupted FortiClient installation, so try a different network first, then reinstall FortiClient.</li>
-</ul>
-<p>Server-side fixes (groups, policies, timeouts) belong to the network team, but knowing the percentage makes the ticket much faster to route.</p>
-<p class="ar" lang="ar" dir="rtl">الملخص: النسبة اللي يوقف عندها FortiClient تدل على مرحلة المشكلة: عند 10% الوصول للسيرفر، عند 43% و 45% مشكلة مصادقة، عند 48% المصادقة الثنائية، وعند 98% فشل بناء النفق بعد نجاح تسجيل الدخول.</p>
-</details>
-</div>
-</article>
-
-<article class="ticket">
-<div class="stub"><b>02</b><span>DNS</span></div>
+<div class="stub"><b>01</b><span>DNS</span></div>
 <div class="tbody">
 <div class="meta"><span class="cat">Network · Connectivity</span><span class="stamp">Resolved</span></div>
 <h3>“No internet”: is it the network or the system?</h3>
@@ -248,7 +226,49 @@ systems ⇄ networks
 </article>
 
 <article class="ticket">
-<div class="stub"><b>03</b><span>Mail</span></div>
+<div class="stub"><b>02</b><span>Outlook</span></div>
+<div class="tbody">
+<div class="meta"><span class="cat">Systems · Outlook</span><span class="stamp">Resolved</span></div>
+<h3>Outlook won’t open: start with safe mode</h3>
+<p class="sum">One command shows whether an add-in or the profile is the problem, before you reinstall anything.</p>
+<details>
+<summary>Open ticket</summary>
+<p>When classic Outlook won’t start, I don’t reinstall Office first. Safe mode tells me where to look.</p>
+<ol>
+<li><strong>Start Outlook in safe mode.</strong> Right-click Start, choose Run, type <code>Outlook.exe /safe</code> and click OK. Safe mode opens Outlook without its add-ins.</li>
+<li><strong>If it opens, check the add-ins.</strong> Go to File &gt; Options &gt; Add-ins, set Manage to <strong>COM Add-ins</strong> and click Go. Clear all the boxes, restart Outlook normally, then turn the add-ins back on one at a time until the problem comes back. That add-in is the cause.</li>
+<li><strong>If it still won’t open, create a new profile.</strong> The add-ins aren’t the problem. Go to Control Panel &gt; Mail &gt; Show Profiles &gt; Add, set up the account, and start Outlook with the new profile.</li>
+</ol>
+<p>These steps are for classic Outlook. The new Outlook is built differently: it doesn’t load COM add-ins, and Microsoft says safe mode and a new profile are no longer needed to troubleshoot it.</p>
+<p class="ar" lang="ar" dir="rtl">الملخص: إذا Outlook الكلاسيكي ما فتح، شغّله بأمر Outlook.exe /safe. إذا فتح فالمشكلة غالبًا من إضافة، فعطّل الإضافات وفعّلها وحدة وحدة. وإذا ما فتح حتى بالوضع الآمن، أنشئ بروفايل جديد. هالخطوات ما تنطبق على Outlook الجديد.</p>
+</details>
+</div>
+</article>
+
+<article class="ticket">
+<div class="stub"><b>03</b><span>VPN</span></div>
+<div class="tbody">
+<div class="meta"><span class="cat">Network · FortiClient</span><span class="stamp">Resolved</span></div>
+<h3>FortiClient VPN stops at a percentage: what it tells you</h3>
+<p class="sum">Where the progress bar stops tells you which stage failed, and which team should take the ticket.</p>
+<details>
+<summary>Open ticket</summary>
+<p>FortiClient’s SSL VPN shows a progress percentage while it connects, and where it stops narrows down the cause. These are the stages I use.</p>
+<ul>
+<li><strong>Stops around 10%.</strong> The client can’t reach the VPN server. Check the internet connection first, then the gateway address and port set in FortiClient.</li>
+<li><strong>Stops at 42 or 43%.</strong> An authentication problem. Re-enter the username and password with the exact case they were created in, and check that the user is in the right group.</li>
+<li><strong>Stops at 45%.</strong> Also authentication: wrong credentials, or the FortiGate didn’t get an answer from the remote authentication server.</li>
+<li><strong>Stops at 48%.</strong> A two-factor authentication problem.</li>
+<li><strong>Stops at 98%.</strong> Login worked but the tunnel couldn’t be built. The usual suspects are the network (IPv6 to IPv4, high latency, blocked or inspected traffic) or a corrupted FortiClient installation, so try a different network first, then reinstall FortiClient.</li>
+</ul>
+<p>Server-side fixes (groups, policies, timeouts) belong to the network team, but knowing the percentage makes the ticket much faster to route.</p>
+<p class="ar" lang="ar" dir="rtl">الملخص: النسبة اللي يوقف عندها FortiClient تدل على مرحلة المشكلة: عند 10% الوصول للسيرفر، عند 43% و 45% مشكلة مصادقة، عند 48% المصادقة الثنائية، وعند 98% فشل بناء النفق بعد نجاح تسجيل الدخول.</p>
+</details>
+</div>
+</article>
+
+<article class="ticket">
+<div class="stub"><b>04</b><span>Mail</span></div>
 <div class="tbody">
 <div class="meta"><span class="cat">Systems · Outlook</span><span class="stamp">Resolved</span></div>
 <h3>Outlook: search not working or new mail not arriving</h3>
@@ -269,7 +289,7 @@ systems ⇄ networks
 </article>
 
 <article class="ticket">
-<div class="stub"><b>04</b><span>Teams</span></div>
+<div class="stub"><b>05</b><span>Teams</span></div>
 <div class="tbody">
 <div class="meta"><span class="cat">Systems · Outlook add-ins</span><span class="stamp">Resolved</span></div>
 <h3>Teams meeting option missing in Outlook</h3>
